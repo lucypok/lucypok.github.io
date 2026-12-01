@@ -278,7 +278,8 @@
     letter-spacing:-0.025em;
   }
   .intro-desc strong{ font-weight:560; }
-  .intro-cta{ margin:22px 0 0; padding-bottom:16px; font-size:clamp(13px,1vw,15px); font-weight:500; letter-spacing:-0.03em; }
+  .intro-desc .desk-br{ display:none; }   /* line break after the first sentence, laptop/desktop only */
+  .intro-cta{ margin:22px 0 0; padding-bottom:16px; font-size:clamp(13px,1vw,15px); font-weight:400; letter-spacing:-0.03em; }
   /* slight horizontal stretch, same trick as the title */
   .intro-note, .intro-desc, .intro-cta{
     width:calc(100% / var(--stretch-text));
@@ -449,7 +450,8 @@
     .intro-note{ font-size:16px; margin-top:1px; }   /* laptop: note sits a touch lower (was -2px) */
     .intro-note .note-star{ font-weight:520; }   /* laptop: slightly heavier asterisk */
     .intro-note .surname-link{ font-weight:520; }   /* laptop: slightly heavier underlined surname */
-    .intro-desc{ font-size:clamp(15px, 1.12vw, 17.5px); max-width:700px; }
+    .intro-desc{ font-size:clamp(15px, 1.12vw, 17.5px); max-width:960px; }   /* laptop: wider so the bio sits on two lines (was 700px) */
+    .intro-desc .desk-br{ display:inline; }
     .intro-cta{ font-size:clamp(14px, 1.08vw, 16px); margin-top:30px; }   /* laptop: a little more space above (was 22px) */
   }
   @media (min-width:1441px){
@@ -588,7 +590,7 @@
         <p class="ab-head ab-countries">Countries I’ve been to:</p>
         <p>Albania, Austria, Belgium, Colombia, Croatia, Cyprus,<span class="ab-more" hidden> Czech Republic, Egypt, England, Estonia, France, Germany, Greece, Hungary, Ireland, Italy, Japan, Latvia, Lithuania, Monaco, Morocco, Netherlands, Poland, Portugal, Romania, Scotland, Slovakia, Slovenia, Spain, Taiwan, Turkey, Vatican City, Wales</span> <button type="button" class="ab-toggle" data-open-label="(less)" aria-expanded="false">(+27)</button></p>
       </div>
-      <p class="intro-desc">My mum is a flight attendant and my dad a history fanatic. Maybe that's why I'm always flying around and collecting stories. Whether it's between countries or <strong>design, culture and advertising</strong>, I'm always on the lookout for dots worth connecting, and ideas worth making. </p>
+      <p class="intro-desc">Raised by a flight attendant and a history fanatic, I’m always flying around, collecting stories.<br class="desk-br"> Between countries, design, culture, and advertising, I look for <strong>dots worth connecting</strong> and <strong>ideas worth making.</strong></p>
       <p class="intro-cta">Scroll a bit and see what I've made so far <span class="arrow">↓</span></p>
     </header>
 
