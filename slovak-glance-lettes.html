@@ -280,12 +280,12 @@ html,body,body *{ cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAA
 @media (max-width:760px){ .stamp-intro{ margin-top:50px; } }
 @media (min-width:761px){ .mock-track{ gap:40px; } }
 @media (min-width:761px){ .stamp-intro{ margin-top:66px; } }
-@media (min-width:761px){ .stamp-intro{ margin-top:64px; } }
+@media (min-width:761px){ .stamp-intro{ margin-top:84px; } }
 @media (min-width:761px){ .mock{ margin-top:66px; } }
 .mock-cap{ color:#3b5962; }
-/* laptop: mockup row hidden, opens only by clicking "Stamp Me" */
+/* laptop: mockup row shows straight under "Stamp Me"; click any slide (or the link) to open big */
 @media (min-width:761px){
-  .mock{ display:none; }
+  .mock{ margin-top:48px; }
   .ornament{ margin-top:110px; }
 }
 .nl-l{ display:none; }
@@ -381,7 +381,7 @@ html,body,body *{ cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAA
     <figure class="mock-slide extra"><img data-img="mock4" alt="StampMe wall: stamp portraits scattered across the page, each with an idiom underneath. Click one to see the answer" draggable="false"></figure>
     <figure class="mock-slide"><img data-img="mock5" alt="StampMe detail view: one stamp enlarged with the idiom, cities, Instagram handle and year" draggable="false"></figure>
   </div>
-  <p class="mock-cap">website mockup - tap to look through</p>
+  <p class="mock-cap">website mockup - <span class="nl-s">tap</span><span class="nl-l">click</span> to look through</p>
 </section>
 
 <svg class="ornament" viewBox="0 0 400 130" role="img" aria-label="Slovak folk ornament" focusable="false">
