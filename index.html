@@ -154,7 +154,7 @@
   .bubble--phone svg{ width:78px; height:30.2px; }   /* phone: bigger (was 66 x 25.5) */
   .bubble--phone .bubble-txt{ font-size:12px; top:42%; }   /* was 10px */
 
-  /* ---------- Footer: separated by a line, left-aligned, smaller ---------- */
+  /* ---------- Footer: separated by a line, right-aligned, smaller ---------- */
   .footer{
     position:relative; z-index:2;          /* above the grain, like the project cards */
     max-width:1440px; margin:0 auto;
@@ -162,8 +162,8 @@
   }
   .footer-inner{
     border-top:1px solid rgba(23,21,15,0.35);
-    padding-top:26px;
-    text-align:left;
+    padding-top:32px;
+    text-align:right;
   }
   .footer-title{
     margin:0;
@@ -172,25 +172,26 @@
     font-size:clamp(18px, 1.9vw, 27px);
     line-height:1.1;
     letter-spacing:-0.07em;
+    padding-right:0.07em;        /* makes room for the last character, so it lines up with the email */
     display:inline-block;
     transform:scaleX(var(--stretch));
-    transform-origin:left;
+    transform-origin:right;
   }
   .footer-mail{
     display:inline-block;
     margin-top:10px;
     font-weight:500;
-    font-size:clamp(13px, 1.1vw, 16px);
+    font-size:clamp(17px, 1.4vw, 21px);
     letter-spacing:-0.03em;
     text-decoration:underline;
     text-decoration-thickness:1.5px;
     text-underline-offset:4px;
     transform:scaleX(var(--stretch-text));
-    transform-origin:left;
+    transform-origin:right;
     transition:opacity 0.2s ease;
   }
   .footer-mail:hover{ opacity:0.6; }
-  .footer-social{ display:flex; justify-content:flex-start; align-items:center; gap:18px; margin-top:20px; }
+  .footer-social{ display:flex; justify-content:flex-end; align-items:center; gap:18px; margin-top:20px; }
   .footer-social a{ display:flex; color:var(--ink); transition:opacity 0.2s ease; }
   .footer-social a:hover{ opacity:0.6; }
   .footer-social svg{ width:22px; height:22px; display:block; }
@@ -200,7 +201,7 @@
   }
   @media (max-width:760px){
     .footer{ padding:48px 24px 44px; }
-    .footer-inner{ padding-top:26px; }
+    .footer-inner{ padding-top:42px; }
     .footer-title{ font-size:19px; }
     .footer-mail{ font-size:13px; margin-top:8px; }
     .footer-social{ gap:16px; margin-top:16px; }
@@ -520,7 +521,7 @@
   @media (max-width:760px){
     .footer{ padding-top:165px; padding-bottom:180px; }   /* more space above the line (was 48px) and below the contact text (was 120px) */
     .footer-title{ font-size:26px; }
-    .footer-mail{ font-size:14px; }
+    .footer-mail{ font-size:16px; }
     .footer-social svg{ width:22px; height:22px; }
   }
 </style>
@@ -668,9 +669,9 @@
             <video data-src="break-app.mp4?v=5" muted loop playsinline preload="none" aria-label="Break-App"></video>
           </div>
           <div class="work-card-content">
-            <h3 class="work-card-title">How to make people read T&amp;Cs?</h3>
+            <h3 class="work-card-title">How to make people read Terms &amp; Conditions?</h3>
             <p class="work-card-role">research + concept + design</p>
-            <p class="work-card-desc">Would you date someone who tracks you 24/7? Then why accept it from your apps? Time to Break-App.</p>
+            <p class="work-card-desc">Would you date someone who tracks you 24/7? Then why accept it from your apps? Time to <span style="color:var(--ink);">Break-App</span>.</p>
           </div>
         </div>
       </a>
@@ -924,5 +925,20 @@
     })();
   </script>
 
+<script>
+  // keep "Say hi back :)" exactly as wide as the email address, on any screen size
+  (function(){
+    var title = document.querySelector('.footer-title'), mail = document.querySelector('.footer-mail');
+    function fit(){
+      title.style.fontSize = '';
+      var t = title.getBoundingClientRect().width, m = mail.getBoundingClientRect().width;
+      if (t && m) title.style.fontSize = parseFloat(getComputedStyle(title).fontSize) * m / t + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+</script>
 </body>
 </html>
